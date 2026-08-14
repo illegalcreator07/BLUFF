@@ -63,7 +63,7 @@
     </div>
 
 
-    <!-- FRIENDS SCREEN -->
+    <!-- FRIENDS -->
 
     <div id="friendsScreen" class="screen">
 
@@ -72,17 +72,19 @@
         </button>
 
         <div class="page-heading">
-            <div class="page-icon">🤝</div>
+
+            <div class="page-icon">
+                🤝
+            </div>
 
             <h1>PLAY WITH FRIENDS</h1>
 
             <p>
                 Create a room or join someone else's.
             </p>
+
         </div>
 
-
-        <!-- CREATE -->
 
         <div class="panel create-panel">
 
@@ -102,8 +104,6 @@
 
         </div>
 
-
-        <!-- CREATED ROOM -->
 
         <div id="roomCreated" class="panel room-panel">
 
@@ -139,13 +139,15 @@
 
 
         <div id="orDivider" class="or-divider">
+
             <span></span>
+
             OR
+
             <span></span>
+
         </div>
 
-
-        <!-- JOIN -->
 
         <div class="panel join-panel">
 
@@ -202,9 +204,19 @@
                 ROOM
             </div>
 
-            <div id="lobbyRoomCode" class="lobby-code">
-                ------
-            </div>
+          <div class="room-code-label">YOUR ROOM CODE</div>
+
+<div class="room-code-row">
+
+    <div id="lobbyRoomCode" class="lobby-code">
+        ------
+    </div>
+
+    <button id="copyLobbyCodeButton" class="copy-code-btn">
+        📋 COPY
+    </button>
+
+</div>
 
             <h1>MULTIPLAYER LOBBY</h1>
 
@@ -222,13 +234,8 @@
                     </div>
 
                     <div>
-                        <strong id="youLabel">
-                            YOU
-                        </strong>
-
-                        <span>
-                            Ready
-                        </span>
+                        <strong>YOU</strong>
+                        <span>Ready</span>
                     </div>
 
                     <div class="check">
@@ -245,9 +252,7 @@
                     </div>
 
                     <div>
-                        <strong>
-                            FRIEND
-                        </strong>
+                        <strong>FRIEND</strong>
 
                         <span id="friendStatus">
                             Waiting...
@@ -263,13 +268,146 @@
             </div>
 
 
-            <button id="startGameButton" class="action-button lobby-start" disabled>
+            <button
+                id="startGameButton"
+                class="action-button lobby-start"
+                disabled
+            >
                 WAITING FOR FRIEND
             </button>
 
         </div>
 
     </div>
+
+
+    <!-- GAME -->
+
+    <div id="gameScreen" class="screen">
+
+        <div class="game-top">
+
+            <div>
+                <div class="small-label">
+                    ROOM
+                </div>
+
+                <div id="gameRoomCode" class="game-room-code">
+                    ------
+                </div>
+            </div>
+
+            <div class="round-badge">
+                ROUND <span id="roundNumber">1</span>
+            </div>
+
+        </div>
+
+
+        <div class="game-content">
+
+            <div class="game-eyebrow">
+                YOUR MOVE
+            </div>
+
+            <h1 id="gameTitle">
+                Tell the truth...
+            </h1>
+
+            <div class="prompt-card">
+
+                <div class="prompt-label">
+                    THE PROMPT
+                </div>
+
+                <div id="gamePrompt" class="game-prompt">
+                    Loading question...
+                </div>
+
+            </div>
+
+
+            <div id="answerArea">
+
+                <textarea
+                    id="answerInput"
+                    class="answer-input"
+                    maxlength="180"
+                    placeholder="Type your answer..."
+                ></textarea>
+
+                <div class="character-count">
+                    <span id="characterCount">0</span>/180
+                </div>
+
+                <button id="submitAnswerButton" class="action-button">
+                    LOCK IN ANSWER
+                </button>
+
+            </div>
+
+
+            <div id="waitingArea" class="waiting-area">
+
+                <div class="waiting-icon">
+                    ⏳
+                </div>
+
+                <h2>ANSWER LOCKED</h2>
+
+                <p>
+                    Waiting for the other player...
+                </p>
+
+            </div>
+
+
+            <div id="revealArea" class="reveal-area">
+
+                <div class="reveal-title">
+                    ANSWERS REVEALED
+                </div>
+
+
+                <div class="answer-card">
+
+                    <div class="answer-owner">
+                        PLAYER 1
+                    </div>
+
+                    <div id="hostAnswerReveal">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="answer-card">
+
+                    <div class="answer-owner">
+                        PLAYER 2
+                    </div>
+
+                    <div id="guestAnswerReveal">
+                        —
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="nextRoundButton"
+                    class="action-button"
+                >
+                    NEXT ROUND
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 

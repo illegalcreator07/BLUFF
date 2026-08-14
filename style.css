@@ -12,7 +12,8 @@ body {
 }
 
 button,
-input {
+input,
+textarea {
     font-family: inherit;
 }
 
@@ -26,7 +27,6 @@ button {
     max-width: 600px;
     margin: auto;
     padding: 35px 20px 50px;
-
     display: none;
 }
 
@@ -35,9 +35,7 @@ button {
 }
 
 
-/* =========================
-   HOME
-========================= */
+/* HOME */
 
 #homeScreen {
     flex-direction: column;
@@ -62,21 +60,14 @@ button {
 .mode-button {
     width: 100%;
     max-width: 500px;
-
     margin-top: 16px;
     padding: 20px;
-
     border-radius: 24px;
     border: 1px solid #292c33;
-
     background: #111318;
     color: #ffffff;
-
     text-align: left;
-
-    transition:
-        transform 0.12s ease,
-        background 0.2s ease;
+    transition: transform 0.12s ease;
 }
 
 .mode-button.primary {
@@ -106,28 +97,21 @@ button {
 }
 
 
-/* =========================
-   BACK BUTTON
-========================= */
+/* BACK */
 
 .back-button {
     width: fit-content;
-
     border: none;
     background: transparent;
     color: #858994;
-
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 1px;
-
     padding: 8px 0;
 }
 
 
-/* =========================
-   PAGE HEADING
-========================= */
+/* FRIENDS */
 
 #friendsScreen {
     flex-direction: column;
@@ -155,21 +139,15 @@ button {
 }
 
 
-/* =========================
-   PANELS
-========================= */
+/* PANELS */
 
 .panel {
     width: 100%;
     margin-top: 22px;
-
     padding: 28px 22px;
-
     border-radius: 28px;
-
     background: #111318;
     border: 1px solid #292c33;
-
     text-align: center;
 }
 
@@ -195,27 +173,19 @@ button {
 }
 
 
-/* =========================
-   ACTION BUTTON
-========================= */
+/* BUTTON */
 
 .action-button {
     width: 100%;
     margin-top: 22px;
-
     padding: 17px;
-
     border: none;
     border-radius: 18px;
-
     background: #ffffff;
     color: #090a0d;
-
     font-size: 14px;
     font-weight: 900;
     letter-spacing: 1px;
-
-    transition: transform 0.12s ease;
 }
 
 .action-button:disabled {
@@ -224,9 +194,7 @@ button {
 }
 
 
-/* =========================
-   ROOM CODE
-========================= */
+/* ROOM */
 
 .room-panel {
     display: none;
@@ -241,16 +209,13 @@ button {
 
 .big-room-code {
     margin-top: 13px;
-
     font-size: 42px;
     font-weight: 900;
-
     letter-spacing: 9px;
 }
 
 .room-help {
     margin-top: 10px;
-
     color: #777b85;
     font-size: 13px;
 }
@@ -258,50 +223,36 @@ button {
 .room-actions {
     display: flex;
     gap: 12px;
-
     margin-top: 22px;
 }
 
 .secondary-button {
     flex: 1;
-
     padding: 14px 8px;
-
     border-radius: 17px;
     border: 1px solid #292c33;
-
     background: #1a1c22;
     color: #ffffff;
-
     font-size: 12px;
     font-weight: 800;
-
-    transition: transform 0.12s ease;
 }
 
 .room-status {
     margin-top: 19px;
-
     color: #777b85;
     font-size: 12px;
 }
 
 
-/* =========================
-   OR
-========================= */
+/* DIVIDER */
 
 .or-divider {
     width: 100%;
-
     display: flex;
     align-items: center;
     gap: 15px;
-
     margin-top: 30px;
-
     color: #666a73;
-
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 4px;
@@ -314,30 +265,21 @@ button {
 }
 
 
-/* =========================
-   JOIN
-========================= */
+/* JOIN */
 
 .room-input {
     width: 100%;
-
     margin-top: 22px;
     padding: 18px;
-
     border-radius: 20px;
     border: 1px solid #292c33;
-
     background: #08090c;
     color: #ffffff;
-
     text-align: center;
-
     font-size: 26px;
     font-weight: 900;
-
     letter-spacing: 7px;
     text-transform: uppercase;
-
     outline: none;
 }
 
@@ -353,17 +295,13 @@ button {
 
 .join-message {
     min-height: 18px;
-
     margin-top: 12px;
-
     color: #777b85;
     font-size: 12px;
 }
 
 
-/* =========================
-   LOBBY
-========================= */
+/* LOBBY */
 
 #lobbyScreen {
     flex-direction: column;
@@ -384,7 +322,6 @@ button {
 
 .lobby-code {
     margin-top: 8px;
-
     font-size: 28px;
     font-weight: 900;
     letter-spacing: 7px;
@@ -392,27 +329,21 @@ button {
 
 .lobby-content h1 {
     margin-top: 28px;
-
     font-size: 23px;
     letter-spacing: 1px;
 }
 
 .lobby-content > p {
     margin-top: 9px;
-
     color: #777b85;
     font-size: 13px;
 }
 
 .players-card {
     width: 100%;
-
     margin-top: 28px;
-
     padding: 8px;
-
     border-radius: 25px;
-
     background: #111318;
     border: 1px solid #292c33;
 }
@@ -420,14 +351,9 @@ button {
 .player-slot {
     display: flex;
     align-items: center;
-
     gap: 13px;
-
     padding: 16px;
-
     border-radius: 18px;
-
-    color: #ffffff;
 }
 
 .player-slot + .player-slot {
@@ -437,16 +363,12 @@ button {
 .player-avatar {
     width: 42px;
     height: 42px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 50%;
-
     background: #ffffff;
     color: #090a0d;
-
     font-size: 9px;
     font-weight: 900;
 }
@@ -464,15 +386,12 @@ button {
 
 .player-slot strong {
     display: block;
-
     font-size: 13px;
 }
 
 .player-slot span {
     display: block;
-
     margin-top: 4px;
-
     color: #777b85;
     font-size: 11px;
 }
@@ -491,9 +410,166 @@ button {
 }
 
 
-/* =========================
-   MOBILE
-========================= */
+/* GAME */
+
+#gameScreen {
+    flex-direction: column;
+}
+
+.game-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.game-room-code {
+    margin-top: 6px;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.round-badge {
+    padding: 10px 14px;
+    border: 1px solid #292c33;
+    border-radius: 15px;
+    background: #111318;
+    color: #aaaaaf;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.game-content {
+    margin-top: 55px;
+    text-align: center;
+}
+
+.game-eyebrow {
+    color: #777b85;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.game-content h1 {
+    margin-top: 12px;
+    font-size: 30px;
+    line-height: 1.15;
+}
+
+.prompt-card {
+    margin-top: 30px;
+    padding: 27px 22px;
+    border-radius: 28px;
+    background: #ffffff;
+    color: #090a0d;
+}
+
+.prompt-label {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    opacity: 0.45;
+}
+
+.game-prompt {
+    margin-top: 13px;
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 800;
+}
+
+.answer-input {
+    width: 100%;
+    min-height: 135px;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 22px;
+    border: 1px solid #292c33;
+    background: #111318;
+    color: #ffffff;
+    resize: none;
+    outline: none;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.answer-input:focus {
+    border-color: #555a66;
+}
+
+.answer-input::placeholder {
+    color: #555962;
+}
+
+.character-count {
+    margin-top: 7px;
+    color: #555962;
+    font-size: 10px;
+    text-align: right;
+}
+
+.waiting-area,
+.reveal-area {
+    display: none;
+}
+
+.waiting-area {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.waiting-icon {
+    font-size: 40px;
+}
+
+.waiting-area h2 {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+.waiting-area p {
+    margin-top: 7px;
+    color: #777b85;
+    font-size: 13px;
+}
+
+.reveal-area {
+    margin-top: 30px;
+}
+
+.reveal-title {
+    color: #777b85;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.answer-card {
+    margin-top: 15px;
+    padding: 20px;
+    border-radius: 22px;
+    background: #111318;
+    border: 1px solid #292c33;
+    text-align: left;
+}
+
+.answer-owner {
+    color: #777b85;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.answer-card > div:last-child {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+/* MOBILE */
 
 @media (max-width: 400px) {
 
@@ -507,11 +583,60 @@ button {
         letter-spacing: 7px;
     }
 
-    .room-actions {
-        gap: 8px;
+    .game-content h1 {
+        font-size: 26px;
     }
 
-    .secondary-button {
-        font-size: 11px;
+    .game-prompt {
+        font-size: 19px;
     }
+
+}
+
+/* ROOM CODE CARD */
+
+.room-code-label {
+    margin-top: 18px;
+    margin-bottom: 10px;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    color: #888b94;
+    text-align: center;
+}
+
+.room-code-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.lobby-code {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 7px;
+
+    color: #ffffff;
+}
+
+.copy-code-btn {
+    padding: 12px 16px;
+
+    border: 1px solid #30333a;
+    border-radius: 14px;
+
+    background: #15171c;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.copy-code-btn:active {
+    transform: scale(0.96);
 }
