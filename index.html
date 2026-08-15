@@ -2,197 +2,555 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#08090c"
+    >
+
+    <meta
+        name="description"
+        content="BLUFF — Read people. Fool people. Own the room."
+    >
 
     <title>BLUFF</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
 </head>
+
 
 <body>
 
-    <!-- HOME -->
 
-    <div id="homeScreen" class="screen active">
+<!-- =====================================================
+     APP
+===================================================== -->
 
-        <div class="logo">
-            BLUFF
-        </div>
+<div id="app">
 
-        <div class="tagline">
-            THINK • PREDICT • CONNECT
-        </div>
 
-        <button id="friendsButton" class="mode-button primary">
+    <!-- =================================================
+         HOME SCREEN
+    ================================================== -->
 
-            <div class="mode-title">
-                🤝 PLAY WITH FRIENDS
+    <section
+        id="homeScreen"
+        class="screen active"
+    >
+
+        <div class="home-content">
+
+            <div class="logo">
+                BLUFF
             </div>
 
-            <div class="mode-tagline">
-                Your people. Your questions. Your rules.
+            <div class="tagline">
+                READ PEOPLE • FOOL PEOPLE
             </div>
 
-        </button>
 
-        <button id="matchButton" class="mode-button">
+            <!-- ONLINE -->
 
-            <div class="mode-title">
-                💘 BLIND DATE
-            </div>
-
-            <div class="mode-tagline">
-                You don't know them. That's the point.
-            </div>
-
-        </button>
-
-        <button id="desireButton" class="mode-button">
-
-            <div class="mode-title">
-                🌶️ UNLOCK DESIRE
-            </div>
-
-            <div class="mode-tagline">
-                For conversations that don't stay innocent.
-            </div>
-
-        </button>
-
-    </div>
-
-
-    <!-- FRIENDS -->
-
-    <div id="friendsScreen" class="screen">
-
-        <button id="backHomeButton" class="back-button">
-            ← BACK
-        </button>
-
-        <div class="page-heading">
-
-            <div class="page-icon">
-                🤝
-            </div>
-
-            <h1>PLAY WITH FRIENDS</h1>
-
-            <p>
-                Create a room or join someone else's.
-            </p>
-
-        </div>
-
-
-        <div class="panel create-panel">
-
-            <div class="panel-icon">
-                ✨
-            </div>
-
-            <h2>CREATE A ROOM</h2>
-
-            <p>
-                Make your own game and invite your friend.
-            </p>
-
-            <button id="createRoomButton" class="action-button">
-                CREATE ROOM
-            </button>
-
-        </div>
-
-
-        <div id="roomCreated" class="panel room-panel">
-
-            <div class="small-label">
-                YOUR ROOM CODE
-            </div>
-
-            <div id="roomCodeDisplay" class="big-room-code">
-                ------
-            </div>
-
-            <div class="room-help">
-                Share this code with your friend
-            </div>
-
-            <div class="room-actions">
-
-                <button id="copyCodeButton" class="secondary-button">
-                    📋 COPY CODE
-                </button>
-
-                <button id="shareCodeButton" class="secondary-button">
-                    ↗ SHARE
-                </button>
-
-            </div>
-
-            <div id="roomStatus" class="room-status">
-                Waiting for your friend to join...
-            </div>
-
-        </div>
-
-
-        <div id="orDivider" class="or-divider">
-
-            <span></span>
-
-            OR
-
-            <span></span>
-
-        </div>
-
-
-        <div class="panel join-panel">
-
-            <div class="panel-icon">
-                🚪
-            </div>
-
-            <h2>JOIN A FRIEND</h2>
-
-            <p>
-                Have a room code? Enter it below.
-            </p>
-
-            <input
-                id="joinCodeInput"
-                class="room-input"
-                type="text"
-                maxlength="6"
-                placeholder="ENTER CODE"
-                autocomplete="off"
-                autocapitalize="characters"
+            <button
+                id="onlineModeButton"
+                class="mode-card mode-card-featured"
             >
 
-            <button id="joinButton" class="action-button">
-                JOIN ROOM
+                <div class="mode-card-top">
+
+                    <div class="mode-icon">
+                        🌐
+                    </div>
+
+                    <div class="mode-badge">
+                        PLAY ONLINE
+                    </div>
+
+                </div>
+
+                <div class="mode-title">
+                    PLAY ONLINE
+                </div>
+
+                <div class="mode-description">
+                    Meet strangers. Answer questions.
+                    Predict their minds.
+                </div>
+
+                <div class="mode-arrow">
+                    →
+                </div>
+
             </button>
 
-            <div id="joinMessage" class="join-message"></div>
+
+            <!-- FRIENDS -->
+
+            <button
+                id="friendsModeButton"
+                class="mode-card"
+            >
+
+                <div class="mode-card-top">
+
+                    <div class="mode-icon">
+                        🤝
+                    </div>
+
+                </div>
+
+                <div class="mode-title">
+                    PLAY WITH FRIENDS
+                </div>
+
+                <div class="mode-description">
+                    Create a room and see who
+                    actually knows who.
+                </div>
+
+                <div class="mode-arrow">
+                    →
+                </div>
+
+            </button>
+
+
+            <!-- PROFILE -->
+
+            <button
+                id="profileButton"
+                class="simple-home-button"
+            >
+                👤 PROFILE
+            </button>
+
+
+            <!-- INFO -->
+
+            <button
+                id="scoringInfoButton"
+                class="simple-home-button"
+            >
+                ⓘ HOW BLUFF WORKS
+            </button>
+
+
+            <div class="home-version">
+                BLUFF • MVP
+            </div>
 
         </div>
 
-    </div>
+    </section>
 
 
-    <!-- LOBBY -->
 
-    <div id="lobbyScreen" class="screen">
+    <!-- =================================================
+         SETUP SCREEN
+    ================================================== -->
 
-        <div class="lobby-top">
+    <section
+        id="setupScreen"
+        class="screen"
+    >
 
-            <button id="leaveLobbyButton" class="back-button">
+        <div class="screen-header">
+
+            <button
+                id="setupBackButton"
+                class="back-button"
+            >
+                ← BACK
+            </button>
+
+        </div>
+
+
+        <div class="setup-content">
+
+            <div class="setup-icon">
+                🎮
+            </div>
+
+            <div class="eyebrow">
+                GAME SETUP
+            </div>
+
+            <h1>
+                Build Your Game
+            </h1>
+
+            <p class="screen-subtitle">
+                Choose how you want to play.
+            </p>
+
+
+            <!-- NICKNAME -->
+
+            <div class="setup-section">
+
+                <div class="setup-label">
+                    YOUR NAME
+                </div>
+
+                <input
+                    id="nicknameInput"
+                    class="text-input"
+                    type="text"
+                    maxlength="20"
+                    placeholder="Enter nickname"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- CATEGORY -->
+
+            <div class="setup-section">
+
+                <div class="setup-label-row">
+
+                    <div class="setup-label">
+                        QUESTION CATEGORY
+                    </div>
+
+                    <div
+                        id="categoryPremiumLabel"
+                        class="premium-label hidden"
+                    >
+                        PREMIUM
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="categoryGrid"
+                    class="category-grid"
+                >
+
+                    <!--
+                        Categories are generated by app.js
+                        from questions.js
+                    -->
+
+                </div>
+
+            </div>
+
+
+            <!-- PLAYER COUNT -->
+
+            <div class="setup-section">
+
+                <div class="setup-label">
+                    PLAYERS
+                </div>
+
+                <div
+                    id="playerCountOptions"
+                    class="choice-row"
+                >
+
+                    <button
+                        class="choice-button"
+                        data-player-count="2"
+                    >
+                        2
+                    </button>
+
+                    <button
+                        class="choice-button"
+                        data-player-count="3"
+                    >
+                        3
+                    </button>
+
+                    <button
+                        class="choice-button"
+                        data-player-count="4"
+                    >
+                        4
+                    </button>
+
+                    <button
+                        class="choice-button"
+                        data-player-count="5"
+                    >
+                        5
+                    </button>
+
+                    <button
+                        class="choice-button"
+                        data-player-count="6"
+                    >
+                        6
+                    </button>
+
+                    <button
+                        class="choice-button"
+                        data-player-count="7"
+                    >
+                        7
+                    </button>
+
+                    <button
+                        class="choice-button"
+                        data-player-count="8"
+                    >
+                        8
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ROUNDS -->
+
+            <div class="setup-section">
+
+                <div class="setup-label">
+                    ROUNDS
+                </div>
+
+                <div
+                    id="roundOptions"
+                    class="choice-row"
+                >
+
+                    <button
+                        class="choice-button"
+                        data-rounds="5"
+                    >
+                        5
+                    </button>
+
+                    <button
+                        class="choice-button"
+                        data-rounds="10"
+                    >
+                        10
+                    </button>
+
+                    <button
+                        class="choice-button"
+                        data-rounds="15"
+                    >
+                        15
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CUSTOM QUESTIONS -->
+
+            <button
+                id="customQuestionsButton"
+                class="custom-pack-button"
+            >
+
+                <div class="custom-pack-icon">
+                    ✍️
+                </div>
+
+                <div class="custom-pack-text">
+
+                    <strong>
+                        CUSTOM QUESTIONS
+                    </strong>
+
+                    <span>
+                        Create your own question pack
+                    </span>
+
+                </div>
+
+                <div>
+                    →
+                </div>
+
+            </button>
+
+
+            <!-- CREATE -->
+
+            <button
+                id="continueSetupButton"
+                class="primary-button"
+            >
+                CONTINUE
+            </button>
+
+
+            <div
+                id="setupMessage"
+                class="form-message"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         ROOM SCREEN
+    ================================================== -->
+
+    <section
+        id="roomScreen"
+        class="screen"
+    >
+
+        <div class="screen-header">
+
+            <button
+                id="roomBackButton"
+                class="back-button"
+            >
+                ← BACK
+            </button>
+
+        </div>
+
+
+        <div class="room-content">
+
+            <div class="setup-icon">
+                🏠
+            </div>
+
+            <div class="eyebrow">
+                MULTIPLAYER
+            </div>
+
+            <h1>
+                Choose Your Room
+            </h1>
+
+            <p class="screen-subtitle">
+                Create a room or join a friend.
+            </p>
+
+
+            <!-- CREATE ROOM -->
+
+            <div class="large-action-card">
+
+                <div class="large-card-icon">
+                    ✨
+                </div>
+
+                <h2>
+                    CREATE A ROOM
+                </h2>
+
+                <p>
+                    Host the game and invite your players.
+                </p>
+
+                <button
+                    id="createRoomButton"
+                    class="primary-button"
+                >
+                    CREATE ROOM
+                </button>
+
+            </div>
+
+
+            <div class="or-divider">
+
+                <span></span>
+
+                OR
+
+                <span></span>
+
+            </div>
+
+
+            <!-- JOIN ROOM -->
+
+            <div class="large-action-card">
+
+                <div class="large-card-icon">
+                    🚪
+                </div>
+
+                <h2>
+                    JOIN A ROOM
+                </h2>
+
+                <p>
+                    Enter the room code shared by the host.
+                </p>
+
+                <input
+                    id="joinCodeInput"
+                    class="room-code-input"
+                    type="text"
+                    maxlength="6"
+                    placeholder="ENTER CODE"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                >
+
+                <button
+                    id="joinRoomButton"
+                    class="primary-button"
+                >
+                    JOIN ROOM
+                </button>
+
+                <div
+                    id="joinRoomMessage"
+                    class="form-message"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         LOBBY SCREEN
+    ================================================== -->
+
+    <section
+        id="lobbyScreen"
+        class="screen"
+    >
+
+        <div class="screen-header">
+
+            <button
+                id="leaveLobbyButton"
+                class="back-button"
+            >
                 ← LEAVE
             </button>
 
         </div>
+
 
         <div class="lobby-content">
 
@@ -200,68 +558,619 @@
                 🎮
             </div>
 
-            <div class="small-label">
-                ROOM
+            <div class="eyebrow">
+                GAME LOBBY
             </div>
 
-          <div class="room-code-label">YOUR ROOM CODE</div>
 
-<div class="room-code-row">
+            <!-- ROOM CODE -->
 
-    <div id="lobbyRoomCode" class="lobby-code">
-        ------
-    </div>
+            <div class="room-code-card">
 
-    <button id="copyLobbyCodeButton" class="copy-code-btn">
-        📋 COPY
-    </button>
+                <div class="room-code-label">
+                    ROOM CODE
+                </div>
 
-</div>
+                <div class="room-code-row">
 
-            <h1>MULTIPLAYER LOBBY</h1>
-
-            <p id="lobbyStatus">
-                Waiting for your friend...
-            </p>
-
-
-            <div class="players-card">
-
-                <div class="player-slot joined">
-
-                    <div class="player-avatar">
-                        YOU
+                    <div
+                        id="lobbyRoomCode"
+                        class="room-code-display"
+                    >
+                        ------
                     </div>
 
-                    <div>
-                        <strong>YOU</strong>
-                        <span>Ready</span>
-                    </div>
+                    <button
+                        id="copyLobbyCodeButton"
+                        class="copy-button"
+                    >
+                        📋
+                    </button>
 
-                    <div class="check">
-                        ✓
-                    </div>
+                </div>
+
+                <div class="room-code-help">
+                    Share this code with your friends.
+                </div>
+
+            </div>
+
+
+            <!-- GAME SETTINGS -->
+
+            <div class="lobby-settings-card">
+
+                <div class="lobby-setting">
+
+                    <span>
+                        CATEGORY
+                    </span>
+
+                    <strong
+                        id="lobbyCategory"
+                    >
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="lobby-setting">
+
+                    <span>
+                        PLAYERS
+                    </span>
+
+                    <strong
+                        id="lobbyPlayerCount"
+                    >
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="lobby-setting">
+
+                    <span>
+                        ROUNDS
+                    </span>
+
+                    <strong
+                        id="lobbyRounds"
+                    >
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- PLAYERS -->
+
+            <div class="section-heading">
+                PLAYERS
+            </div>
+
+            <div
+                id="playersList"
+                class="players-list"
+            >
+
+                <!-- Players generated by app.js -->
+
+            </div>
+
+
+            <div
+                id="lobbyStatus"
+                class="lobby-status"
+            >
+                Waiting for players...
+            </div>
+
+
+            <!-- START -->
+
+            <button
+                id="startGameButton"
+                class="primary-button"
+                disabled
+            >
+                WAITING FOR PLAYERS
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         GAME SCREEN
+    ================================================== -->
+
+    <section
+        id="gameScreen"
+        class="screen"
+    >
+
+        <!-- GAME HEADER -->
+
+        <div class="game-header">
+
+            <div>
+
+                <div class="game-room-label">
+                    ROOM
+                </div>
+
+                <div
+                    id="gameRoomCode"
+                    class="game-room-code"
+                >
+                    ------
+                </div>
+
+            </div>
+
+
+            <div
+                id="roundBadge"
+                class="round-badge"
+            >
+                ROUND
+                <span id="roundNumber">
+                    1
+                </span>
+            </div>
+
+        </div>
+
+
+        <!-- GAME PROGRESS -->
+
+        <div class="game-progress">
+
+            <div
+                id="gameProgressBar"
+                class="game-progress-fill"
+            ></div>
+
+        </div>
+
+
+        <!-- QUESTION -->
+
+        <div class="game-content">
+
+            <div class="game-eyebrow">
+                QUESTION
+            </div>
+
+            <h1 id="gameTitle">
+                Everyone answers.
+            </h1>
+
+
+            <div class="question-card">
+
+                <div class="question-category">
+
+                    <span id="gameCategoryEmoji">
+                        🎲
+                    </span>
+
+                    <span id="gameCategoryName">
+                        RANDOM
+                    </span>
 
                 </div>
 
 
-                <div class="player-slot" id="friendSlot">
+                <div
+                    id="gameQuestion"
+                    class="game-question"
+                >
+                    Loading question...
+                </div>
 
-                    <div class="player-avatar waiting-avatar">
-                        ?
+            </div>
+
+
+            <!-- TIMER -->
+
+            <div class="timer-area">
+
+                <div
+                    id="timerNumber"
+                    class="timer-number"
+                >
+                    30
+                </div>
+
+                <div class="timer-label">
+                    SECONDS
+                </div>
+
+            </div>
+
+
+            <!-- ANSWER -->
+
+            <div
+                id="answerSection"
+                class="answer-section"
+            >
+
+                <textarea
+                    id="answerInput"
+                    class="answer-input"
+                    maxlength="180"
+                    placeholder="Your answer..."
+                ></textarea>
+
+                <div class="answer-bottom">
+
+                    <span>
+                        <span id="characterCount">
+                            0
+                        </span>/180
+                    </span>
+
+                    <span>
+                        LOCKED PRIVATELY
+                    </span>
+
+                </div>
+
+                <button
+                    id="submitAnswerButton"
+                    class="primary-button"
+                >
+                    LOCK IN ANSWER
+                </button>
+
+            </div>
+
+
+            <!-- WAITING -->
+
+            <div
+                id="answerWaitingSection"
+                class="waiting-section hidden"
+            >
+
+                <div class="waiting-icon">
+                    🔒
+                </div>
+
+                <h2>
+                    ANSWER LOCKED
+                </h2>
+
+                <p>
+                    Waiting for everyone else...
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         PREDICTION SCREEN
+    ================================================== -->
+
+    <section
+        id="predictionScreen"
+        class="screen"
+    >
+
+        <div class="game-header">
+
+            <div>
+
+                <div class="game-room-label">
+                    ROUND
+                </div>
+
+                <div
+                    id="predictionRoomCode"
+                    class="game-room-code"
+                >
+                    ------
+                </div>
+
+            </div>
+
+            <div
+                id="predictionTimerBadge"
+                class="round-badge"
+            >
+                <span id="predictionTimer">
+                    15
+                </span>
+                SEC
+            </div>
+
+        </div>
+
+
+        <div class="prediction-content">
+
+            <div class="prediction-eyebrow">
+                READ THEM
+            </div>
+
+            <h1>
+                What did they say?
+            </h1>
+
+            <div
+                id="targetPlayerCard"
+                class="target-player-card"
+            >
+
+                <div
+                    id="targetPlayerAvatar"
+                    class="target-avatar"
+                >
+                    ?
+                </div>
+
+                <div class="target-player-info">
+
+                    <div class="target-label">
+                        YOUR TARGET
                     </div>
 
-                    <div>
-                        <strong>FRIEND</strong>
-
-                        <span id="friendStatus">
-                            Waiting...
-                        </span>
+                    <div
+                        id="targetPlayerName"
+                        class="target-name"
+                    >
+                        PLAYER
                     </div>
 
-                    <div id="friendCheck" class="check hidden">
-                        ✓
+                </div>
+
+            </div>
+
+
+            <div class="prediction-question-card">
+
+                <div class="prediction-question-label">
+                    THEIR QUESTION
+                </div>
+
+                <div
+                    id="predictionQuestion"
+                    class="prediction-question"
+                >
+                    Loading...
+                </div>
+
+            </div>
+
+
+            <div
+                id="predictionOptions"
+                class="prediction-options"
+            >
+
+                <!-- Options generated by app.js -->
+
+            </div>
+
+
+            <div
+                id="predictionWaiting"
+                class="waiting-section hidden"
+            >
+
+                <div class="waiting-icon">
+                    🧠
+                </div>
+
+                <h2>
+                    PREDICTION LOCKED
+                </h2>
+
+                <p>
+                    Waiting for the others...
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         REVEAL SCREEN
+    ================================================== -->
+
+    <section
+        id="revealScreen"
+        class="screen"
+    >
+
+        <div class="reveal-content">
+
+            <div class="reveal-eyebrow">
+                THE TRUTH IS OUT
+            </div>
+
+            <h1>
+                ANSWER REVEALED
+            </h1>
+
+
+            <!-- TARGET -->
+
+            <div
+                id="revealTargetCard"
+                class="reveal-target-card"
+            >
+
+                <div
+                    id="revealTargetAvatar"
+                    class="target-avatar"
+                >
+                    ?
+                </div>
+
+                <div>
+
+                    <div class="target-label">
+                        TARGET
                     </div>
+
+                    <div
+                        id="revealTargetName"
+                        class="target-name"
+                    >
+                        PLAYER
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION -->
+
+            <div class="reveal-question-card">
+
+                <div class="prediction-question-label">
+                    QUESTION
+                </div>
+
+                <div
+                    id="revealQuestion"
+                    class="prediction-question"
+                >
+                    —
+                </div>
+
+            </div>
+
+
+            <!-- REAL ANSWER -->
+
+            <div class="real-answer-card">
+
+                <div class="real-answer-label">
+                    THEIR REAL ANSWER
+                </div>
+
+                <div
+                    id="realAnswer"
+                    class="real-answer"
+                >
+                    —
+                </div>
+
+            </div>
+
+
+            <!-- PREDICTIONS -->
+
+            <div class="section-heading reveal-heading">
+                PREDICTIONS
+            </div>
+
+            <div
+                id="predictionResults"
+                class="prediction-results"
+            >
+
+                <!-- Generated by app.js -->
+
+            </div>
+
+
+            <!-- SCORE -->
+
+            <div
+                id="roundScoreCard"
+                class="round-score-card"
+            >
+
+                <div class="round-score-title">
+                    ROUND RESULTS
+                </div>
+
+                <div
+                    id="roundScoreResults"
+                    class="round-score-results"
+                >
+
+                    <!-- Generated by app.js -->
+
+                </div>
+
+            </div>
+
+
+            <!-- REACTIONS -->
+
+            <div class="reaction-section">
+
+                <div class="section-heading">
+                    REACT
+                </div>
+
+                <div
+                    id="reactionButtons"
+                    class="reaction-buttons"
+                >
+
+                    <button
+                        class="reaction-button"
+                        data-reaction="I FOOLED YOU 😈"
+                    >
+                        I FOOLED YOU 😈
+                    </button>
+
+                    <button
+                        class="reaction-button"
+                        data-reaction="I KNEW IT 🧠"
+                    >
+                        I KNEW IT 🧠
+                    </button>
+
+                    <button
+                        class="reaction-button"
+                        data-reaction="NO WAY 😂"
+                    >
+                        NO WAY 😂
+                    </button>
+
+                    <button
+                        class="reaction-button"
+                        data-reaction="TOO EASY 😎"
+                    >
+                        TOO EASY 😎
+                    </button>
+
+                    <button
+                        class="reaction-button"
+                        data-reaction="NICE TRY 🔥"
+                    >
+                        NICE TRY 🔥
+                    </button>
+
+                    <button
+                        class="reaction-button"
+                        data-reaction="YOU FELL FOR IT 🤡"
+                    >
+                        YOU FELL FOR IT 🤡
+                    </button>
 
                 </div>
 
@@ -269,11 +1178,464 @@
 
 
             <button
-                id="startGameButton"
-                class="action-button lobby-start"
-                disabled
+                id="nextRoundButton"
+                class="primary-button"
             >
-                WAITING FOR FRIEND
+                NEXT ROUND
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         RESULTS SCREEN
+    ================================================== -->
+
+    <section
+        id="resultsScreen"
+        class="screen"
+    >
+
+        <div class="results-content">
+
+            <div class="results-icon">
+                🏆
+            </div>
+
+            <div class="eyebrow">
+                GAME COMPLETE
+            </div>
+
+            <h1>
+                BLUFF RESULTS
+            </h1>
+
+            <p class="screen-subtitle">
+                Who read the room best?
+            </p>
+
+
+            <!-- WINNER -->
+
+            <div
+                id="winnerCard"
+                class="winner-card"
+            >
+
+                <div class="winner-crown">
+                    👑
+                </div>
+
+                <div
+                    id="winnerName"
+                    class="winner-name"
+                >
+                    PLAYER
+                </div>
+
+                <div
+                    id="winnerScore"
+                    class="winner-score"
+                >
+                    0
+                </div>
+
+                <div class="winner-points-label">
+                    POINTS
+                </div>
+
+            </div>
+
+
+            <!-- LEADERBOARD -->
+
+            <div class="section-heading">
+                FINAL SCOREBOARD
+            </div>
+
+            <div
+                id="finalLeaderboard"
+                class="final-leaderboard"
+            >
+
+                <!-- Generated by app.js -->
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div
+                id="gameStats"
+                class="game-stats"
+            >
+
+                <!-- Generated by app.js -->
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <button
+                id="playAgainButton"
+                class="primary-button"
+            >
+                PLAY AGAIN
+            </button>
+
+            <button
+                id="saveGameButton"
+                class="secondary-action-button"
+            >
+                💾 SAVE GAME
+            </button>
+
+            <button
+                id="addFriendsButton"
+                class="secondary-action-button"
+            >
+                👥 ADD FRIENDS
+            </button>
+
+            <button
+                id="resultsHomeButton"
+                class="secondary-action-button"
+            >
+                ← HOME
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         CUSTOM QUESTIONS SCREEN
+    ================================================== -->
+
+    <section
+        id="customQuestionsScreen"
+        class="screen"
+    >
+
+        <div class="screen-header">
+
+            <button
+                id="customBackButton"
+                class="back-button"
+            >
+                ← BACK
+            </button>
+
+        </div>
+
+
+        <div class="custom-content">
+
+            <div class="setup-icon">
+                ✍️
+            </div>
+
+            <div class="eyebrow">
+                CUSTOM PACK
+            </div>
+
+            <h1>
+                Your Questions
+            </h1>
+
+            <p class="screen-subtitle">
+                Make the game yours.
+            </p>
+
+
+            <div
+                id="customQuestionList"
+                class="custom-question-list"
+            >
+
+                <!-- Questions generated by app.js -->
+
+            </div>
+
+
+            <button
+                id="addCustomQuestionButton"
+                class="secondary-action-button"
+            >
+                + ADD QUESTION
+            </button>
+
+
+            <button
+                id="saveCustomPackButton"
+                class="primary-button"
+            >
+                SAVE QUESTION PACK
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         PROFILE SCREEN
+    ================================================== -->
+
+    <section
+        id="profileScreen"
+        class="screen"
+    >
+
+        <div class="screen-header">
+
+            <button
+                id="profileBackButton"
+                class="back-button"
+            >
+                ← BACK
+            </button>
+
+        </div>
+
+
+        <div class="profile-content">
+
+            <div class="profile-avatar-large">
+                👤
+            </div>
+
+            <div class="eyebrow">
+                PLAYER PROFILE
+            </div>
+
+            <h1
+                id="profileName"
+            >
+                PLAYER
+            </h1>
+
+
+            <div class="profile-stats">
+
+                <div class="profile-stat">
+
+                    <strong id="profileGames">
+                        0
+                    </strong>
+
+                    <span>
+                        GAMES
+                    </span>
+
+                </div>
+
+                <div class="profile-stat">
+
+                    <strong id="profileWins">
+                        0
+                    </strong>
+
+                    <span>
+                        WINS
+                    </span>
+
+                </div>
+
+                <div class="profile-stat">
+
+                    <strong id="profilePoints">
+                        0
+                    </strong>
+
+                    <span>
+                        POINTS
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-section">
+
+                <div class="section-heading">
+                    ACCOUNT
+                </div>
+
+                <button
+                    id="loginButton"
+                    class="secondary-action-button"
+                >
+                    🔐 SIGN IN / CREATE ACCOUNT
+                </button>
+
+            </div>
+
+
+            <div class="profile-section">
+
+                <div class="section-heading">
+                    FRIENDS
+                </div>
+
+                <button
+                    id="friendsListButton"
+                    class="secondary-action-button"
+                >
+                    👥 FRIENDS & REQUESTS
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         SCORING INFO MODAL
+    ================================================== -->
+
+    <div
+        id="scoringModal"
+        class="modal-overlay hidden"
+    >
+
+        <div class="modal-card">
+
+            <button
+                id="closeScoringModal"
+                class="modal-close"
+            >
+                ×
+            </button>
+
+            <div class="modal-icon">
+                🧠
+            </div>
+
+            <h2>
+                HOW BLUFF WORKS
+            </h2>
+
+            <p>
+                Everyone answers the same question.
+                Then players predict what the target
+                actually said.
+            </p>
+
+
+            <div class="scoring-rule">
+
+                <strong>
+                    🎯 READ THEM
+                </strong>
+
+                <span>
+                    Predict the real answer correctly.
+                </span>
+
+            </div>
+
+
+            <div class="scoring-rule">
+
+                <strong>
+                    😈 FOOL THEM
+                </strong>
+
+                <span>
+                    Give an unexpected answer and make
+                    other players predict incorrectly.
+                </span>
+
+            </div>
+
+
+            <div class="scoring-rule">
+
+                <strong>
+                    ⚡ SPEED
+                </strong>
+
+                <span>
+                    Faster correct predictions can earn
+                    bonus points.
+                </span>
+
+            </div>
+
+
+            <div class="scoring-rule">
+
+                <strong>
+                    🔥 STREAK
+                </strong>
+
+                <span>
+                    Consecutive correct predictions can
+                    increase your bonus.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         GENERIC CONFIRMATION / MESSAGE MODAL
+    ================================================== -->
+
+    <div
+        id="messageModal"
+        class="modal-overlay hidden"
+    >
+
+        <div class="modal-card">
+
+            <button
+                id="closeMessageModal"
+                class="modal-close"
+            >
+                ×
+            </button>
+
+            <div
+                id="messageModalIcon"
+                class="modal-icon"
+            >
+                💬
+            </div>
+
+            <h2
+                id="messageModalTitle"
+            >
+                BLUFF
+            </h2>
+
+            <p
+                id="messageModalText"
+            >
+                —
+            </p>
+
+            <button
+                id="messageModalButton"
+                class="primary-button"
+            >
+                OK
             </button>
 
         </div>
@@ -281,139 +1643,28 @@
     </div>
 
 
-    <!-- GAME -->
-
-    <div id="gameScreen" class="screen">
-
-        <div class="game-top">
-
-            <div>
-                <div class="small-label">
-                    ROOM
-                </div>
-
-                <div id="gameRoomCode" class="game-room-code">
-                    ------
-                </div>
-            </div>
-
-            <div class="round-badge">
-                ROUND <span id="roundNumber">1</span>
-            </div>
-
-        </div>
+</div>
 
 
-        <div class="game-content">
+<!-- =====================================================
+     SUPABASE
+===================================================== -->
 
-            <div class="game-eyebrow">
-                YOUR MOVE
-            </div>
-
-            <h1 id="gameTitle">
-                Tell the truth...
-            </h1>
-
-            <div class="prompt-card">
-
-                <div class="prompt-label">
-                    THE PROMPT
-                </div>
-
-                <div id="gamePrompt" class="game-prompt">
-                    Loading question...
-                </div>
-
-            </div>
+<script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+></script>
 
 
-            <div id="answerArea">
+<!-- =====================================================
+     PROJECT FILES
+===================================================== -->
 
-                <textarea
-                    id="answerInput"
-                    class="answer-input"
-                    maxlength="180"
-                    placeholder="Type your answer..."
-                ></textarea>
+<script src="config.js"></script>
 
-                <div class="character-count">
-                    <span id="characterCount">0</span>/180
-                </div>
+<script src="questions.js"></script>
 
-                <button id="submitAnswerButton" class="action-button">
-                    LOCK IN ANSWER
-                </button>
+<script src="app.js"></script>
 
-            </div>
-
-
-            <div id="waitingArea" class="waiting-area">
-
-                <div class="waiting-icon">
-                    ⏳
-                </div>
-
-                <h2>ANSWER LOCKED</h2>
-
-                <p>
-                    Waiting for the other player...
-                </p>
-
-            </div>
-
-
-            <div id="revealArea" class="reveal-area">
-
-                <div class="reveal-title">
-                    ANSWERS REVEALED
-                </div>
-
-
-                <div class="answer-card">
-
-                    <div class="answer-owner">
-                        PLAYER 1
-                    </div>
-
-                    <div id="hostAnswerReveal">
-                        —
-                    </div>
-
-                </div>
-
-
-                <div class="answer-card">
-
-                    <div class="answer-owner">
-                        PLAYER 2
-                    </div>
-
-                    <div id="guestAnswerReveal">
-                        —
-                    </div>
-
-                </div>
-
-
-                <button
-                    id="nextRoundButton"
-                    class="action-button"
-                >
-                    NEXT ROUND
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <script src="config.js"></script>
-
-    <script src="app.js"></script>
 
 </body>
 

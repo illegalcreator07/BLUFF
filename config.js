@@ -1,5 +1,9 @@
-const SUPABASE_URL =
-  "https://zlhrqfrntuoqhtchasvc.supabase.co";
+/* =========================================================
+   BLUFF — SUPABASE CONFIG
+========================================================= */
 
-const SUPABASE_KEY =
-  "sb_publishable_Ymik8tL99a-dRMdxJkiaZA_IKwchcH0";
+window.SUPABASE_URL =
+    "https://zlhrqfrntuoqhtchasvc.supabase.co";
+
+window.SUPABASE_ANON_KEY =
+    "sb_publishable_Ymik8tL99a-dRMdxJkiaZA_IKwchcH0";
