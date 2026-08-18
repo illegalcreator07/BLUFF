@@ -251,9 +251,48 @@ function startSetup(mode) {
     BLUFF.rounds = 5;
     BLUFF.category = "random";
 
+    if (mode === "friends") {
+        /*
+         * Friends mode: room-first. You decide whether
+         * you're hosting or joining before anything else.
+         * Category/players/rounds only matter to the host,
+         * so they're chosen AFTER "Create Room" is tapped.
+         * A guest just needs a name and a code.
+         */
+        renderRoomScreen();
+        goToScreen("roomScreen");
+        return;
+    }
+
     renderSetup();
 
     goToScreen("setupScreen");
+}
+
+
+/*
+ * Prepares the Room screen (Friends mode entry point):
+ * pre-fills the nickname field and clears any leftover
+ * join-code state from a previous attempt.
+ */
+function renderRoomScreen() {
+
+    const nicknameInput =
+        $("roomNicknameInput");
+
+    if (nicknameInput) {
+        nicknameInput.value =
+            BLUFF.nickname || "";
+    }
+
+    const joinInput =
+        $("joinCodeInput");
+
+    if (joinInput) {
+        joinInput.value = "";
+    }
+
+    setText("joinRoomMessage", "");
 }
 
 
@@ -281,7 +320,7 @@ function renderSetup() {
         eyebrow.textContent =
             online
                 ? "ONLINE BLUFF"
-                : "GAME SETUP";
+                : "HOSTING A ROOM";
     }
 
     const title =
@@ -293,7 +332,7 @@ function renderSetup() {
         title.textContent =
             online
                 ? "Play Online"
-                : "Build Your Game";
+                : "Set Up Your Room";
     }
 
     const subtitle =
@@ -305,7 +344,24 @@ function renderSetup() {
         subtitle.textContent =
             online
                 ? "Choose your players and enter the bluff."
-                : "Choose your nickname, category and game settings.";
+                : "Pick a category and game settings for your room.";
+    }
+
+    /*
+     * Friends mode reaches this screen AFTER the Room
+     * screen, where the nickname was already captured —
+     * so it's hidden here rather than asked twice.
+     * Online mode still asks for it here, since it has
+     * no Room screen step of its own.
+     */
+    const nicknameSection =
+        $("nicknameInput")?.closest(
+            ".setup-section"
+        );
+
+    if (nicknameSection) {
+        nicknameSection.style.display =
+            online ? "" : "none";
     }
 
     const nickname =
@@ -345,7 +401,7 @@ function renderSetup() {
         continueButton.textContent =
             online
                 ? "FIND PLAYERS"
-                : "CONTINUE";
+                : "CREATE ROOM";
     }
 
     setText(
@@ -494,7 +550,7 @@ function renderPlayerCounts() {
     const validCounts =
         BLUFF.mode === "online"
             ? [2, 4]
-            : [2, 3, 4, 5, 6, 7, 8];
+            : [2, 3, 4, 5, 6];
 
     document
         .querySelectorAll(
@@ -583,7 +639,7 @@ function setupSetupScreen() {
                     const allowed =
                         BLUFF.mode === "online"
                             ? [2, 4]
-                            : [2, 3, 4, 5, 6, 7, 8];
+                            : [2, 3, 4, 5, 6];
 
                     if (
                         !allowed.includes(count)
@@ -642,7 +698,9 @@ function setupSetupScreen() {
             leaveOnlineMatchmaking();
 
             goToScreen(
-                "homeScreen"
+                BLUFF.mode === "friends"
+                    ? "roomScreen"
+                    : "homeScreen"
             );
         }
     );
@@ -660,6 +718,15 @@ function setupSetupScreen() {
     );
 }
 function continueSetup() {
+
+    if (BLUFF.mode === "friends") {
+        /*
+         * Nickname was already captured and validated
+         * on the Room screen before we ever got here.
+         */
+        createFriendsRoomAsHost();
+        return;
+    }
 
     const input =
         $("nicknameInput");
@@ -704,15 +771,44 @@ function continueSetup() {
         ""
     );
 
-    if (
-        BLUFF.mode === "online"
-    ) {
-        startOnlineMatchmaking();
-    } else {
-        goToScreen(
-            "roomScreen"
-        );
+    startOnlineMatchmaking();
+}
+
+
+/*
+ * Creates the room as host: generates a code, connects
+ * the Supabase channel, and moves straight to the lobby.
+ * This is the "Create Room" path's actual room creation —
+ * it now happens AFTER category/players/rounds are chosen,
+ * not before.
+ */
+async function createFriendsRoomAsHost() {
+
+    const code = generateRoomCode();
+
+    BLUFF.roomCode = code;
+    BLUFF.isHost = true;
+    BLUFF.onlinePlayerId = getPersistentPlayerId();
+
+    const connected =
+        await connectFriendsChannel(code, true);
+
+    if (!connected) {
+        showOnlineConnectionError();
+        return;
     }
+
+    BLUFF.players = [{
+        id: BLUFF.onlinePlayerId,
+        name: BLUFF.nickname,
+        avatar: getInitial(BLUFF.nickname),
+        connected: true
+    }];
+
+    BLUFF.scores[BLUFF.onlinePlayerId] = 0;
+
+    goToScreen("lobbyScreen");
+    updateLobby();
 }
 
 /* =========================================================
@@ -948,7 +1044,8 @@ function startPredictionTimer() {
         BLUFF.predictionSeconds--;
 
         updatePredictionTimer();
-      if (BLUFF.predictionSeconds <= 0) {
+
+        if (BLUFF.predictionSeconds <= 0) {
             stopPredictionTimer();
 
             submitPrediction(true);
@@ -1897,7 +1994,7 @@ function getSupabaseClient() {
 
     const url =
         window.SUPABASE_URL ||
-      window.supabaseUrl ||
+        window.supabaseUrl ||
         config.url;
 
     const key =
@@ -2204,45 +2301,38 @@ function setupRoomScreen() {
     $("roomBackButton")?.addEventListener(
         "click",
         () => {
-            goToScreen("setupScreen");
+            goToScreen("homeScreen");
         }
     );
 
     $("createRoomButton")?.addEventListener(
         "click",
-        async () => {
+        () => {
 
-            const code = generateRoomCode();
+            const nickname =
+                readRoomNickname();
 
-            BLUFF.roomCode = code;
-            BLUFF.isHost = true;
-            BLUFF.onlinePlayerId = getPersistentPlayerId();
-
-            const connected =
-                await connectFriendsChannel(code, true);
-
-            if (!connected) {
-                showOnlineConnectionError();
+            if (!nickname) {
                 return;
             }
 
-            BLUFF.players = [{
-                id: BLUFF.onlinePlayerId,
-                name: BLUFF.nickname,
-                avatar: getInitial(BLUFF.nickname),
-                connected: true
-            }];
+            BLUFF.nickname = nickname;
 
-            BLUFF.scores[BLUFF.onlinePlayerId] = 0;
-
-            goToScreen("lobbyScreen");
-            updateLobby();
+            renderSetup();
+            goToScreen("setupScreen");
         }
     );
 
     $("joinRoomButton")?.addEventListener(
         "click",
         async () => {
+
+            const nickname =
+                readRoomNickname();
+
+            if (!nickname) {
+                return;
+            }
 
             const input = $("joinCodeInput");
 
@@ -2259,6 +2349,7 @@ function setupRoomScreen() {
                 return;
             }
 
+            BLUFF.nickname = nickname;
             setText("joinRoomMessage", "");
 
             BLUFF.roomCode = code;
@@ -2280,6 +2371,38 @@ function setupRoomScreen() {
             updateLobby();
         }
     );
+}
+
+
+/*
+ * Validates the Room screen's nickname field and, if
+ * valid, saves it and returns the cleaned value.
+ * Returns "" (falsy) and shows a message if invalid.
+ */
+function readRoomNickname() {
+
+    const input = $("roomNicknameInput");
+
+    const nickname =
+        input?.value.trim() || "";
+
+    if (!nickname || nickname.length < 2) {
+        setText(
+            "joinRoomMessage",
+            "Enter a nickname (at least 2 characters) first."
+        );
+        input?.focus();
+        return "";
+    }
+
+    const cleaned = nickname.substring(0, 20);
+
+    localStorage.setItem(
+        "bluffNickname",
+        cleaned
+    );
+
+    return cleaned;
 }
 
 
@@ -2847,7 +2970,7 @@ function processOnlinePresence() {
         Number(BLUFF.playerCount);
 
     updateOnlineWaitingPlayers(
-      Math.min(
+        Math.min(
             players.length,
             required
         ),
@@ -2975,9 +3098,21 @@ function updateOnlineWaitingPlayers(
         players.length === 0 &&
         BLUFF.nickname
     ) {
-        addOnlineWaitingPlayer(
-            BLUFF.nickname
-        );
+        const selfItem =
+            document.createElement("div");
+
+        selfItem.className = "player-row";
+
+        selfItem.innerHTML = `
+            <div class="player-avatar">
+                ${escapeHTML(getInitial(BLUFF.nickname))}
+            </div>
+            <div class="player-name">
+                ${escapeHTML(BLUFF.nickname)}
+            </div>
+        `;
+
+        list.appendChild(selfItem);
     }
 }
 
@@ -3796,7 +3931,8 @@ function submitPrediction(
     BLUFF.roundPredictions[
         playerId
     ] = prediction;
-  if (button) {
+
+    if (button) {
         document
             .querySelectorAll(
                 ".prediction-option"
