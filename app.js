@@ -74,6 +74,9 @@ const BLUFF = {
     roundStarted: false,
     revealShown: false,
 
+    mutualSubTargetIndex: 0,
+    roundBluffRewarded: false,
+
     stats: {
         games: 0,
         wins: 0,
@@ -180,6 +183,9 @@ function resetGameState() {
     BLUFF.onlineMatchStarted = false;
     BLUFF.roundStarted = false;
     BLUFF.revealShown = false;
+
+    BLUFF.mutualSubTargetIndex = 0;
+    BLUFF.roundBluffRewarded = false;
 }
 function setupHome() {
 
@@ -394,6 +400,18 @@ function renderSetup() {
             online ? "none" : "";
     }
 
+    const playerCountSection =
+        document
+            .querySelectorAll(
+                "[data-player-count]"
+            )[0]
+            ?.closest(".setup-section");
+
+    if (playerCountSection) {
+        playerCountSection.style.display =
+            online ? "none" : "";
+    }
+
     const continueButton =
         $("continueSetupButton");
 
@@ -549,7 +567,7 @@ function renderPlayerCounts() {
 
     const validCounts =
         BLUFF.mode === "online"
-            ? [2, 4]
+            ? [2]
             : [2, 3, 4, 5, 6];
 
     document
@@ -638,7 +656,7 @@ function setupSetupScreen() {
 
                     const allowed =
                         BLUFF.mode === "online"
-                            ? [2, 4]
+                            ? [2]
                             : [2, 3, 4, 5, 6];
 
                     if (
@@ -1021,9 +1039,37 @@ function renderPrediction(target) {
         ""
     );
 
-    buildPredictionOptions(target);
+    const isTargetHere =
+        String(getCurrentPlayerId()) ===
+        String(target.id);
 
-    hide("predictionWaiting");
+    if (isTargetHere) {
+        /*
+         * You're the one being predicted about this
+         * phase - there's nothing to tap, just wait
+         * for everyone else's guesses.
+         */
+        const container = $("predictionOptions");
+
+        if (container) {
+            container.innerHTML = "";
+        }
+
+        setText(
+            "predictionWaitingTitle",
+            "THEY'RE READING YOU"
+        );
+
+        setText(
+            "predictionWaitingText",
+            "Everyone else is guessing your answer..."
+        );
+
+        show("predictionWaiting");
+    } else {
+        buildPredictionOptions(target);
+        hide("predictionWaiting");
+    }
 }
 
 
@@ -1083,10 +1129,19 @@ function buildPredictionOptions(target) {
     const targetAnswer =
         BLUFF.roundAnswers[target.id];
 
+    const myId = getCurrentPlayerId();
+
     const otherAnswers = BLUFF.players
         .filter(
             player =>
                 player.id !== target.id &&
+                /*
+                 * Never use the viewer's OWN answer as a
+                 * decoy - they wrote it, so they'd
+                 * instantly recognize and rule it out,
+                 * making the guess trivially easier.
+                 */
+                String(player.id) !== String(myId) &&
                 BLUFF.roundAnswers[player.id] !== undefined
         )
         .map(
@@ -1116,6 +1171,35 @@ function buildPredictionOptions(target) {
             });
         }
     });
+
+    /*
+     * Fill any remaining slots with contextual decoys
+     * written for this specific question, so a small
+     * game doesn't fall back to a generic, obviously-fake
+     * placeholder every round.
+     */
+    const decoyPool =
+        Array.isArray(BLUFF.currentQuestion?.decoys)
+            ? shuffle([...BLUFF.currentQuestion.decoys])
+            : [];
+
+    while (
+        options.length < 3 &&
+        decoyPool.length
+    ) {
+        const decoy = decoyPool.shift();
+
+        if (
+            !options.some(
+                option => option.answer === decoy
+            )
+        ) {
+            options.push({
+                answer: decoy,
+                playerId: null
+            });
+        }
+    }
 
     while (options.length < 3) {
         options.push({
@@ -1205,6 +1289,26 @@ function showReveal() {
 
     renderPredictionResults();
     calculateRoundScores();
+
+    const nextButton = $("nextRoundButton");
+
+    if (nextButton) {
+        if (isNetworkedMode() && !BLUFF.isHost) {
+            nextButton.disabled = true;
+            nextButton.textContent = "WAITING FOR HOST";
+        } else {
+            nextButton.disabled = false;
+            nextButton.textContent =
+                BLUFF.players.length === 2 &&
+                BLUFF.mutualSubTargetIndex === 0
+                    ? "SEE THE OTHER SIDE"
+                    : (
+                        BLUFF.currentRound >= BLUFF.rounds
+                            ? "SEE RESULTS"
+                            : "NEXT ROUND"
+                    );
+        }
+    }
 
     goToScreen("revealScreen");
 }
@@ -1597,6 +1701,43 @@ function setupNextRound() {
                 return;
             }
 
+            /*
+             * Only the host advances a networked game.
+             * A guest's tap here used to bump their own
+             * local round counter as a side effect, which
+             * then made every future round broadcast look
+             * "already seen" and get silently ignored -
+             * guests now just wait for the host instead.
+             */
+            if (isNetworkedMode() && !BLUFF.isHost) {
+                return;
+            }
+
+            /*
+             * Two-player games: both players should get
+             * predicted about every round, not just
+             * whoever the rotation lands on. Run a second
+             * prediction pass with the target swapped,
+             * reusing the SAME answers already collected,
+             * before moving on to a new question.
+             */
+            if (
+                BLUFF.players.length === 2 &&
+                BLUFF.mutualSubTargetIndex === 0
+            ) {
+                BLUFF.mutualSubTargetIndex = 1;
+
+                BLUFF.roundPredictions = {};
+                BLUFF.currentPrediction = null;
+                BLUFF.revealShown = false;
+                BLUFF.roundBluffRewarded = false;
+
+                stopAllTimers();
+
+                startPredictionPhase();
+                return;
+            }
+
             if (
                 BLUFF.currentRound >=
                 BLUFF.rounds
@@ -1606,6 +1747,10 @@ function setupNextRound() {
             }
 
             BLUFF.currentRound++;
+
+            BLUFF.mutualSubTargetIndex = 0;
+
+            BLUFF.roundBluffRewarded = false;
 
             BLUFF.roundAnswers = {};
 
@@ -1625,19 +1770,7 @@ function setupNextRound() {
 
             stopAllTimers();
 
-            if (
-                isNetworkedMode()
-            ) {
-                /*
-                 * Only the host creates the next
-                 * synchronized round.
-                 */
-                if (BLUFF.isHost) {
-                    startRound();
-                }
-            } else {
-                startRound();
-            }
+            startRound();
         }
     );
 }
@@ -2465,6 +2598,15 @@ function connectFriendsChannel(code, isHost) {
 
             if (status === "SUBSCRIBED") {
 
+                /*
+                 * Re-track on every successful
+                 * (re)subscribe, not just the first -
+                 * if the websocket ever drops and
+                 * reconnects, presence needs to be
+                 * re-announced or this device silently
+                 * disappears from the other player's
+                 * room even though the app looks fine.
+                 */
                 channel.track({
                     id: BLUFF.onlinePlayerId,
                     name: BLUFF.nickname,
@@ -2473,6 +2615,8 @@ function connectFriendsChannel(code, isHost) {
                     playerCount: isHost ? BLUFF.playerCount : undefined,
                     rounds: isHost ? BLUFF.rounds : undefined
                 });
+
+                syncFriendsPresence();
 
                 if (!settled) {
                     settled = true;
@@ -2488,12 +2632,48 @@ function connectFriendsChannel(code, isHost) {
                 if (!settled) {
                     settled = true;
                     resolve(false);
-                } else if (BLUFF.gameStarted === false) {
-                    showOnlineConnectionError();
                 }
+                /*
+                 * No error message on later blips - the
+                 * realtime client reconnects automatically,
+                 * and surfacing every transient hiccup as a
+                 * permanent "unavailable" banner made a
+                 * perfectly working room look broken.
+                 */
             }
         });
+
+        startPresenceHeartbeat(syncFriendsPresence);
     });
+}
+
+
+/*
+ * Safety net: re-reads the current presence state every
+ * few seconds while waiting, in case a "sync" event was
+ * ever missed. Works for both Friends rooms and Online
+ * matchmaking. Stops once the game starts or is left.
+ */
+function startPresenceHeartbeat(syncFn) {
+
+    if (BLUFF.presenceHeartbeat) {
+        clearInterval(BLUFF.presenceHeartbeat);
+    }
+
+    BLUFF.presenceHeartbeat = setInterval(() => {
+
+        if (
+            !BLUFF.onlineChannel ||
+            BLUFF.gameStarted
+        ) {
+            clearInterval(BLUFF.presenceHeartbeat);
+            BLUFF.presenceHeartbeat = null;
+            return;
+        }
+
+        syncFn();
+
+    }, 2000);
 }
 
 
@@ -2652,16 +2832,37 @@ function setupLobbyScreen() {
  */
 function updateLobby() {
 
+    const isOnline = BLUFF.mode === "online";
+
     setText(
         "lobbyRoomCode",
-        BLUFF.mode === "online"
+        isOnline
             ? "ONLINE"
             : BLUFF.roomCode || "------"
     );
 
     setText(
+        "lobbyRoomCodeLabel",
+        isOnline ? "MATCHMAKING" : "ROOM CODE"
+    );
+
+    setText(
+        "lobbyRoomCodeHelp",
+        isOnline
+            ? "Matching you with another player..."
+            : "Share this code with your friends."
+    );
+
+    const copyButton = $("copyLobbyCodeButton");
+
+    if (copyButton) {
+        copyButton.style.display =
+            isOnline ? "none" : "";
+    }
+
+    setText(
         "lobbyCategory",
-        BLUFF.mode === "online"
+        isOnline
             ? "🎲 Random"
             : `${getCategoryEmoji(BLUFF.category)} ${getCategoryName(BLUFF.category)}`
     );
@@ -2797,6 +2998,8 @@ function startOnlineMatchmaking() {
 
     BLUFF.onlineChannel = channel;
 
+    let hadFirstConnection = false;
+
     channel.on(
         "broadcast",
         { event: "bluff-game" },
@@ -2815,10 +3018,8 @@ function startOnlineMatchmaking() {
 
     goToScreen("lobbyScreen");
 
-    setText("lobbyRoomCode", "ONLINE");
-    setText("lobbyCategory", "🎲 Random");
-    setText("lobbyPlayerCount", `0/${BLUFF.playerCount}`);
-    setText("lobbyRounds", BLUFF.rounds);
+    updateLobby();
+
     setText("lobbyStatus", "Looking for players...");
 
     const startButton = $("startGameButton");
@@ -2838,6 +3039,8 @@ function startOnlineMatchmaking() {
                 desiredPlayers: BLUFF.playerCount
             });
 
+            processOnlinePresence();
+
         } else if (
             status === "CHANNEL_ERROR" ||
             status === "TIMED_OUT" ||
@@ -2846,12 +3049,19 @@ function startOnlineMatchmaking() {
 
             if (
                 BLUFF.waitingForOnlineMatch &&
-                !BLUFF.onlineMatchStarted
+                !BLUFF.onlineMatchStarted &&
+                !hadFirstConnection
             ) {
                 showOnlineConnectionError();
             }
         }
+
+        if (status === "SUBSCRIBED") {
+            hadFirstConnection = true;
+        }
     });
+
+    startPresenceHeartbeat(processOnlinePresence);
 }
 
 
@@ -3434,6 +3644,10 @@ function handleRemoteGameStart(data) {
 
     BLUFF.revealShown = false;
 
+    BLUFF.mutualSubTargetIndex = 0;
+
+    BLUFF.roundBluffRewarded = false;
+
     BLUFF.roundAnswers = {};
 
     BLUFF.roundPredictions = {};
@@ -3493,6 +3707,10 @@ function startRound() {
     BLUFF.currentPrediction = null;
 
     BLUFF.predictionStartedAt = null;
+
+    BLUFF.mutualSubTargetIndex = 0;
+
+    BLUFF.roundBluffRewarded = false;
 
     /*
      * The host chooses the question and target.
@@ -3577,14 +3795,13 @@ function handleRemoteRound(data) {
         return;
     }
 
-    if (
-        Number(data.round) !==
-        Number(BLUFF.currentRound)
-    ) {
+    if (!data.question) {
         return;
     }
 
-    if (!data.question) {
+    const round = Number(data.round);
+
+    if (!Number.isFinite(round)) {
         return;
     }
 
@@ -3604,6 +3821,16 @@ function handleRemoteRound(data) {
 
         return;
     }
+
+    /*
+     * The host is authoritative for round numbers.
+     * A guest's own currentRound is only ever a local
+     * guess (bumped by tapping Next Round) - trusting it
+     * before accepting an update meant a guest who never
+     * clicked Next Round would silently reject every
+     * following round forever.
+     */
+    BLUFF.currentRound = round;
 
     BLUFF.currentQuestion =
         data.question;
@@ -4018,6 +4245,16 @@ function showPredictionLocked() {
             }
         );
 
+    setText(
+        "predictionWaitingTitle",
+        "PREDICTION LOCKED"
+    );
+
+    setText(
+        "predictionWaitingText",
+        "Waiting for the others..."
+    );
+
     show(
         "predictionWaiting"
     );
@@ -4417,6 +4654,11 @@ function leaveOnlineMatchmaking() {
     BLUFF.onlineMatchStarted = false;
     BLUFF.onlineMatchId = null;
 
+    if (BLUFF.presenceHeartbeat) {
+        clearInterval(BLUFF.presenceHeartbeat);
+        BLUFF.presenceHeartbeat = null;
+    }
+
     if (BLUFF.onlineChannel) {
         try {
             BLUFF.onlineChannel.untrack();
@@ -4670,11 +4912,18 @@ function handleRemoteTarget(data) {
     }
 
     /*
-     * Ignore an old target if this round
-     * has already been revealed.
+     * Skip an exact duplicate re-delivery of the target
+     * we're already actively showing (e.g. a network
+     * retry) - but always accept a genuinely new target,
+     * including a second same-round sub-phase target in
+     * 2-player games. Blocking on revealShown alone used
+     * to reject that second target forever once the first
+     * sub-phase's reveal had been shown.
      */
     if (
-        BLUFF.revealShown
+        BLUFF.currentTarget &&
+        String(BLUFF.currentTarget.id) === targetId &&
+        !BLUFF.revealShown
     ) {
         return;
     }
@@ -4685,6 +4934,8 @@ function handleRemoteTarget(data) {
     BLUFF.roundPredictions = {};
     BLUFF.currentPrediction =
         null;
+
+    BLUFF.revealShown = false;
 
     renderPrediction(
         target
@@ -4729,6 +4980,21 @@ function selectTargetPlayer() {
         available.length < 2
     ) {
         return null;
+    }
+
+    /*
+     * Two-player games: alternate within the SAME round
+     * (see setupNextRound's mutual sub-phase) rather than
+     * across rounds, so both players get predicted about
+     * every round instead of every other round.
+     */
+    if (available.length === 2) {
+        const subIndex =
+            BLUFF.mutualSubTargetIndex === 1
+                ? 1
+                : 0;
+
+        return available[subIndex];
     }
 
     /*
